@@ -1,27 +1,25 @@
 # 雷雨润　Yurun Lei
 
-北京工业大学软件工程本科生。我做图像检索、图像编辑和多模态评测，目前在找北京线下或远程实习。
+北京工业大学软件工程本科生。我主要研究图像编辑，也开发近重复图像检索和多模态数据标注工具。
 
 [个人主页](https://leiyurun3-sudo.github.io/)　·　[English](https://leiyurun3-sudo.github.io/?lang=en)　·　[leiyurun3@gmail.com](mailto:leiyurun3@gmail.com)
 
-## 从一张局部图找回原图
+## 研究
 
-从《神奈川冲浪里》裁一块题签，检索能找回同一张印本。换成浪尖，原图依旧排在第一，却没能通过后面的图像复核。我把这次查询做成了[可以切换局部的演示](https://leiyurun3-sudo.github.io/#retrieval)。
+**[文本引导的 Rectified Flow 图像编辑](https://arxiv.org/abs/2612.19179)**　第一作者，ICMIP 2027 已录用
 
-[visual-retrieval](https://github.com/leiyurun3-sudo/visual-retrieval) 里有图片建库、特征匹配与几何复核的代码，也可以比较 Faiss 索引和向量量化对候选名单、最终判断的影响。
+为了在编辑时保留原图细节，我们把 [TraceMemory](https://github.com/leiyurun3-sudo/rf-trace-memory) 的原图特征引导与多步预演结合起来。模型先向前试算几步，估计采样轨迹会怎样偏离原图的参考轨迹，再用这个偏差校正当前状态。
 
-## 在做的工具
+**[Localized, or Just Lighter?](https://github.com/leiyurun3-sudo/localized-or-just-lighter)**　[实验图集](https://github.com/leiyurun3-sudo/localized-or-just-lighter/blob/main/reproduction/Atlas_900_outputs.pdf)
 
-[TDP Studio](https://github.com/leiyurun3-sudo/TDP-Studio) 将不同机位的视频、深度图和惯性测量放在同一时间轴上，方便逐帧检查、筛选与标注。[EmbodiedSense](https://github.com/leiyurun3-sudo/EmbodiedSense) 可以单独用作 RGB-D 处理库。
+空间掩码既改变校正的位置，也改变校正的强度。在一组实验中，使用默认系数时，均匀校正得到的背景平均更接近原图。我把每一步的实际校正幅度调到一致后，按区域校正的效果反而更好。
 
-[小核桃](https://leiyurun3-sudo.github.io/Hetao/) 是一个可以直接打开的学习工作台。试着关闭校园步行图上的一条路，看看推荐路线会怎样变化。[查看源码](https://github.com/leiyurun3-sudo/Hetao)
+## 开源项目
 
-## 图像编辑研究
+**[visual-retrieval](https://github.com/leiyurun3-sudo/visual-retrieval)**　[检索演示](https://leiyurun3-sudo.github.io/#retrieval) · [批量查询接口](https://github.com/leiyurun3-sudo/visual-retrieval#在本机批量查询)
 
-[Reference key and value guidance for rectified flow image editing with latent look ahead](https://arxiv.org/abs/2612.19179)
+我实现了两种近重复图像查询。一种只需确认相似度前 *k* 名里有没有图片能通过几何复核，另一种还要找出其中排名最高的那张。两种查询都先用压缩向量计算相似度上界，再按需读取原向量。
 
-第一作者，ICMIP 2027 已录用。研究如何在执行文本指令时保留原图细节。
+**[TDP Studio](https://github.com/leiyurun3-sudo/TDP-Studio)**　[多模态工作台](https://github.com/leiyurun3-sudo/TDP-Studio/blob/main/studio/docs/multimodal.md)
 
-[Localized, or Just Lighter?](https://github.com/leiyurun3-sudo/localized-or-just-lighter)　·　[TraceMemory](https://github.com/leiyurun3-sudo/rf-trace-memory)
-
-在后续实验里，我把校正发生的位置和校正强度分开，追踪背景变化更小的原因。
+我最初写 TDP Studio 是为了标注网球比赛，用同一次击球来对齐不同机位的视频。后来加入了深度图和惯性数据，现在能从一条标注查回原始画面和对应的传感器读数。[EmbodiedSense](https://github.com/leiyurun3-sudo/EmbodiedSense) 可以独立完成 RGB-D 帧配对和点云生成。
